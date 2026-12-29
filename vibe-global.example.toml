@@ -1,8 +1,14 @@
-# Provider only. After browser login, add [[models]] entries using the
-# exact slugs returned by list_models for the signed-in account.
+# Provider and example model. After browser login, use the exact slugs returned
+# by list_models for the signed-in account.
 [[providers]]
 name = "siwc-gateway"
 api_base = "http://127.0.0.1:8765/v1"
 api_key_env_var = ""
 api_style = "openai-responses"
 backend = "generic"
+
+# Example only; replace name with the exact slug returned by list_models.
+[[models]]
+name = "gpt-6.2-sol"
+provider = "siwc-gateway"
+alias = "gpt-6.2-sol"
