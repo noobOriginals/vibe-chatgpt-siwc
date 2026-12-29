@@ -28,6 +28,7 @@ def main() -> None:
             archive.write(path, Path("chatgpt-siwc") / relative)
         archive.write(ROOT / "DISTRIBUTION.md", "INSTALL.md")
         archive.write(ROOT / "README.md", "README.md")
+        archive.write(ROOT / "install.sh", "install.sh")
         archive.write(ROOT / "vibe-global.example.toml", "global-config.example.toml")
     print(archive_path)
 
