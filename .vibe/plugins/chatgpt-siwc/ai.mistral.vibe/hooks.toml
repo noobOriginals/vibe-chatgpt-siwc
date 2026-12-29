@@ -1,0 +1,21 @@
+[[hooks]]
+name = "start-gateway"
+type = "session_start"
+command = 'UV_PROJECT_ENVIRONMENT="$PLUGIN_DATA/.venv" uv run --project "$PLUGIN_ROOT" --locked python "$PLUGIN_ROOT/gateway_process.py" start'
+timeout = 30.0
+description = "Start the plugin gateway and register this session"
+
+[[hooks]]
+name = "ensure-gateway-before-model"
+type = "pre_llm"
+command = 'UV_PROJECT_ENVIRONMENT="$PLUGIN_DATA/.venv" uv run --project "$PLUGIN_ROOT" --locked python "$PLUGIN_ROOT/gateway_process.py" start'
+timeout = 30.0
+strict = true
+description = "Ensure the loopback gateway is available before each model call"
+
+[[hooks]]
+name = "stop-gateway"
+type = "session_end"
+command = 'UV_PROJECT_ENVIRONMENT="$PLUGIN_DATA/.venv" uv run --project "$PLUGIN_ROOT" --locked python "$PLUGIN_ROOT/gateway_process.py" stop'
+timeout = 10.0
+description = "Stop the gateway when the last registered session ends"

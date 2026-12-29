@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chatgpt-siwc",
+  "version": "0.1.0",
+  "description": "Vibe-managed Sign in with ChatGPT gateway, model catalog, account status, and usage guidance.",
+  "extensions": {
+    "ai.mistral.vibe": {
+      "schemaVersion": 1,
+      "displayName": "ChatGPT SIWC",
+      "toolNamespace": "chatgptSiwc"
+    }
+  }
+}

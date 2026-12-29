@@ -1,0 +1,7 @@
+# Provider only. Configure models from your own list_models result.
+[[providers]]
+name = "siwc-gateway"
+api_base = "http://127.0.0.1:8765/v1"
+api_key_env_var = ""
+api_style = "openai-responses"
+backend = "generic"

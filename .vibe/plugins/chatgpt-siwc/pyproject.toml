@@ -1,0 +1,11 @@
+[project]
+name = "chatgpt-siwc-plugin"
+version = "0.1.0"
+description = "Vibe MCP host for the local Sign in with ChatGPT gateway"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.9",
+    "PyJWT>=2.8",
+    "cryptography>=41",
+    "mcp>=1,<2",
+]

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.data/
+.env
+.env.*
+credentials.json
+gateway-state.json
+gateway.lock
+gateway.log
+.vibe/config.toml
+curlout.txt

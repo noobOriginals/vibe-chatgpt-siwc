@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "python": {
+    "siwc_gateway": "./python/siwc_gateway"
+  }
+}
