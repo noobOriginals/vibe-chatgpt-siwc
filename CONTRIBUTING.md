@@ -34,7 +34,7 @@ GitHub Actions runs on pull requests and pushes to `master`:
 1. Install locked dependencies and run the unit tests.
 2. Build `dist/release.zip`.
 3. Validate the archive and run its installer in an isolated home.
-4. Upload the ZIP as the `chatgpt-siwc-dist` workflow artifact.
+4. Upload the ZIP as the `release.zip` workflow artifact.
 
 Contributors only need to push their branch and open a pull request. The workflow uses `pull_request`, not `pull_request_target`, so fork pull requests do not receive the repository's write token or secrets.
 
