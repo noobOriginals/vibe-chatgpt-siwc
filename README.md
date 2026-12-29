@@ -21,7 +21,7 @@ Requirements: Mistral Vibe 3.2.9 or newer, `uv`, Python 3.11 or newer, and `curl
 curl -fsSL https://raw.githubusercontent.com/noobOriginals/vibe-chatgpt-siwc/master/install.sh | bash
 ```
 
-The script downloads the committed plugin bundle from GitHub, so no `git clone` is needed. It installs the plugin under `${VIBE_HOME:-$HOME/.vibe}/plugins/chatgpt-siwc` and, by default, adds only the loopback `siwc-gateway` provider to `${VIBE_HOME:-$HOME/.vibe}/config.toml`. An existing config is backed up as `config.toml.bak`, then `.bak.2`, and so on. The installer does not sign in, copy an account catalog or model slugs, or read or write SIWC credentials.
+The script downloads the latest CI-built `release.zip` asset from GitHub Releases, so no `git clone` is needed. A tagged CI release must exist before this no-clone command can run. It installs the plugin under `${VIBE_HOME:-$HOME/.vibe}/plugins/chatgpt-siwc` and, by default, adds only the loopback `siwc-gateway` provider to `${VIBE_HOME:-$HOME/.vibe}/config.toml`. An existing config is backed up as `config.toml.bak`, then `.bak.2`, and so on. The installer does not sign in, copy an account catalog or model slugs, or read or write SIWC credentials.
 
 To install only the plugin and leave the config unchanged:
 
@@ -112,6 +112,12 @@ SIWC documentation does not provide an endpoint for reading a ChatGPT quota perc
 - Credentials remain in the protected per-user local store; the plugin does not expose them through MCP results. Each OS user must sign in separately, and `SIWC_CREDENTIALS` must not point to a shared file or another user's file.
 - SIWC preview requests require `store: false` and `stream: true`, omit unsupported fields, and do not accept explicit system-message items. The gateway sanitizes these requests.
 - Image generation, file search, Code Interpreter, hosted connectors, and other unsupported capabilities may still fail; client-side tools are separate from hosted Responses tools.
+
+## CI and releases
+
+GitHub Actions tests pull requests and pushes to `master`, builds `dist/release.zip`, validates its installer, and uploads the ZIP as a workflow artifact. A maintainer tag matching the plugin version, such as `v0.1.0`, creates a GitHub Release with the stable `release.zip` asset. The ZIP is not committed. The no-clone installer downloads the latest release asset; until the first release exists, use `bash install.sh` from a checkout or extracted artifact.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the contributor and release workflow.
 
 ## Development
 

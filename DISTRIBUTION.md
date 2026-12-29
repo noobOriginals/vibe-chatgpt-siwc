@@ -22,7 +22,7 @@ Or install without cloning the repository on Linux or macOS:
 curl -fsSL https://raw.githubusercontent.com/noobOriginals/vibe-chatgpt-siwc/master/install.sh | bash
 ```
 
-The installer downloads the committed plugin bundle when run through `curl`. It installs under `${VIBE_HOME:-$HOME/.vibe}/plugins/chatgpt-siwc` and, by default, adds only the loopback provider to `${VIBE_HOME:-$HOME/.vibe}/config.toml`, backing up an existing config first. It does not sign in, copy an account catalog or model slugs, or write credentials. Use `--plugin-only` to skip the provider configuration or `--force` to back up and replace an existing plugin.
+The installer downloads the latest CI-built `release.zip` asset from GitHub Releases when run through `curl`. A tagged CI release must exist before this no-clone command can run. It installs under `${VIBE_HOME:-$HOME/.vibe}/plugins/chatgpt-siwc` and, by default, adds only the loopback provider to `${VIBE_HOME:-$HOME/.vibe}/config.toml`, backing up an existing config first. It does not sign in, copy an account catalog or model slugs, or write credentials. Use `--plugin-only` to skip the provider configuration or `--force` to back up and replace an existing plugin.
 
 Global plugins are discovered from `${VIBE_HOME:-$HOME/.vibe}/plugins/` and do not require a project trust decision. If a plugin with the same name already exists, back it up before replacing it.
 
@@ -59,4 +59,4 @@ From the project root:
 python3 scripts/package_plugin.py
 ```
 
-The script writes `dist/chatgpt-siwc-0.1.0.zip` and excludes virtualenvs, caches, credentials, logs, and supervisor state.
+The script writes `dist/release.zip` and excludes virtualenvs, caches, credentials, logs, and supervisor state. The generated `dist/` directory is ignored by git; CI uploads the ZIP as an artifact and attaches it to tagged releases. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full release process.

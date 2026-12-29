@@ -15,7 +15,7 @@ def main() -> None:
     manifest = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))
     version = manifest["version"]
     DIST.mkdir(parents=True, exist_ok=True)
-    archive_path = DIST / f"chatgpt-siwc-{version}.zip"
+    archive_path = DIST / "release.zip"
     with zipfile.ZipFile(archive_path, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(PLUGIN.rglob("*")):
             if not path.is_file():
@@ -30,7 +30,7 @@ def main() -> None:
         archive.write(ROOT / "README.md", "README.md")
         archive.write(ROOT / "install.sh", "install.sh")
         archive.write(ROOT / "vibe-global.example.toml", "global-config.example.toml")
-    print(archive_path)
+    print(f"{archive_path} (plugin {version})")
 
 
 if __name__ == "__main__":

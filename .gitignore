@@ -10,3 +10,4 @@ gateway.lock
 gateway.log
 .vibe/config.toml
 curlout.txt
+dist/

@@ -7,7 +7,7 @@ Usage: install.sh [--plugin-only] [--force]
 
 Install the ChatGPT SIWC plugin for Linux or macOS.
 When run from a checkout or extracted bundle, local files are used.
-When piped from curl, the plugin bundle is downloaded from GitHub.
+When piped from curl, the plugin bundle is downloaded from the latest GitHub Release as release.zip.
 By default, only the loopback provider is added to Vibe configuration.
 No account catalog, credentials, or model slugs are bundled.
 
@@ -15,6 +15,8 @@ Options:
   --plugin-only  Install the plugin without changing Vibe configuration.
   --force        Back up an existing plugin before replacing it.
   -h, --help     Show this help.
+
+SIWC_INSTALL_ARCHIVE_URL can override the release asset URL for testing or a mirror.
 EOF
 }
 
@@ -90,8 +92,8 @@ else
     fi
   }
   trap cleanup EXIT
-  ARCHIVE_URL="${SIWC_INSTALL_ARCHIVE_URL:-https://raw.githubusercontent.com/noobOriginals/vibe-chatgpt-siwc/master/dist/chatgpt-siwc-0.1.0.zip}"
-  echo "Downloading the ChatGPT SIWC plugin bundle..."
+  ARCHIVE_URL="${SIWC_INSTALL_ARCHIVE_URL:-https://github.com/noobOriginals/vibe-chatgpt-siwc/releases/latest/download/release.zip}"
+  echo "Downloading the ChatGPT SIWC plugin bundle from GitHub Releases..."
   curl -fsSL "$ARCHIVE_URL" -o "$TMP_DIR/plugin.zip"
   python3 - "$TMP_DIR/plugin.zip" "$TMP_DIR/bundle" <<'PY'
 import sys
